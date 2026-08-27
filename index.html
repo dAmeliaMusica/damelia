@@ -249,6 +249,8 @@
       border: 2px solid transparent;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
     }
 
     .cta-button::before {
@@ -335,6 +337,235 @@
       font-weight: 300;
     }
 
+    /* Acordeão de Concertos */
+    .concerts-container {
+      max-width: 900px;
+      margin: 50px auto;
+      text-align: left;
+    }
+
+    .concert-item {
+      background: rgba(255, 20, 147, 0.05);
+      border: 1px solid rgba(255, 20, 147, 0.2);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .concert-item:hover {
+      border-color: rgba(255, 20, 147, 0.5);
+      box-shadow: 0 5px 20px rgba(255, 20, 147, 0.2);
+    }
+
+    .concert-header {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .concert-header:hover {
+      background: rgba(255, 20, 147, 0.1);
+    }
+
+    .concert-info {
+      flex: 1;
+    }
+
+    .concert-date {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff69b4;
+      margin-bottom: 5px;
+    }
+
+    .concert-location {
+      font-size: 0.95rem;
+      color: #d0d0d0;
+      margin-bottom: 5px;
+    }
+
+    .concert-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ff1493;
+    }
+
+    .concert-toggle {
+      font-size: 1.5rem;
+      color: #ff69b4;
+      transition: transform 0.3s ease;
+      margin-left: 20px;
+    }
+
+    .concert-toggle.open {
+      transform: rotate(180deg);
+    }
+
+    .concert-details {
+      display: none;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 20, 147, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      animation: slideDown 0.3s ease;
+    }
+
+    .concert-details.open {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .concert-description {
+      font-size: 0.95rem;
+      color: #d0d0d0;
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+
+    .concert-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .add-to-cart-btn {
+      flex: 1;
+      padding: 10px;
+      background: linear-gradient(135deg, #ff1493, #ff69b4);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .add-to-cart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+    }
+
+    /* Carrinho */
+    .cart-section {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(255, 20, 147, 0.08);
+      border: 1px solid rgba(255, 20, 147, 0.2);
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    .cart-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ff69b4;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .cart-items {
+      margin-bottom: 20px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      margin-bottom: 10px;
+      color: #d0d0d0;
+    }
+
+    .cart-item-remove {
+      background: rgba(255, 20, 147, 0.3);
+      color: #ff1493;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cart-item-remove:hover {
+      background: #ff1493;
+      color: white;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+    }
+
+    .cart-total {
+      text-align: left;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ff69b4;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 20, 147, 0.2);
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .payment-btn {
+      padding: 15px;
+      border: 2px solid rgba(255, 20, 147, 0.3);
+      background: transparent;
+      color: #ffffff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .payment-btn:hover {
+      border-color: #ff1493;
+      background: rgba(255, 20, 147, 0.1);
+    }
+
+    .payment-btn.mbway {
+      border-color: #ff1493;
+    }
+
+    .payment-btn.paypal {
+      border-color: #0070ba;
+    }
+
+    .payment-btn.mbway:hover {
+      box-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+    }
+
+    .payment-btn.paypal:hover {
+      box-shadow: 0 0 20px rgba(0, 112, 186, 0.3);
+    }
+
     #subscribe {
       text-align: center;
       background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(255, 105, 180, 0.05));
@@ -367,6 +598,7 @@
       .tagline { font-size: 1rem; }
       section { padding: 60px 5%; }
       section h2 { font-size: 2.5rem; }
+      .payment-methods { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -378,6 +610,8 @@
       section { padding: 40px 5%; }
       section h2 { font-size: 2rem; }
       .cta-button { padding: 12px 30px; font-size: 0.9rem; }
+      .concert-header { flex-direction: column; align-items: flex-start; }
+      .concert-toggle { margin-left: 0; margin-top: 10px; }
     }
   </style>
 </head>
@@ -419,7 +653,31 @@
     <p data-key="tickets.description">
       Experience the magic live. Get exclusive access to special events, meet & greets, and unforgettable moments.
     </p>
-    <a href="#" class="cta-button" data-key="tickets.button">Reserve Your Spot</a>
+
+    <div class="concerts-container" id="concerts">
+      <!-- Concertos serão adicionados aqui via JavaScript -->
+    </div>
+
+    <div class="cart-section">
+      <div class="cart-title" data-key="cart.title">Shopping Cart</div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty" data-key="cart.empty">Your cart is empty</div>
+      </div>
+      <div class="cart-total" id="cartTotal" style="display: none;">
+        <span data-key="cart.total">Total:</span> <span id="totalPrice">€0.00</span>
+      </div>
+      
+      <div class="payment-methods" id="paymentMethods" style="display: none;">
+        <button class="payment-btn mbway" onclick="processPayment('mbway')">
+          <span>📱</span>
+          <span data-key="payment.mbway">MBWay</span>
+        </button>
+        <button class="payment-btn paypal" onclick="processPayment('paypal')">
+          <span>🅿️</span>
+          <span data-key="payment.paypal">PayPal</span>
+        </button>
+      </div>
+    </div>
   </section>
 
   <section id="merch">
@@ -465,7 +723,6 @@
         'hero.button': 'Entrar Agora',
         'tickets.title': 'Ingressos',
         'tickets.description': 'Experiencie a magia ao vivo. Tenha acesso exclusivo a eventos especiais, encontros e momentos inesquecíveis.',
-        'tickets.button': 'Reserve Seu Lugar',
         'merch.title': 'Merch',
         'merch.description': 'Pegue mercadoria de edição limitada. Designs exclusivos, qualidade premium, e disponível apenas para meus seguidores mais dedicados.',
         'merch.button': 'Comprar Agora',
@@ -474,7 +731,12 @@
         'subscribe.title': 'Entre no Meu Mundo',
         'subscribe.description': 'Acesse conteúdo exclusivo e conecte-se comigo em um nível mais profundo',
         'subscribe.button': 'Inscrever-se Agora',
-        'footer.copyright': '&copy; 2024 d\'Amélia. Todos os direitos reservados.'
+        'footer.copyright': '&copy; 2024 d\'Amélia. Todos os direitos reservados.',
+        'cart.title': 'Carrinho de Compras',
+        'cart.empty': 'Seu carrinho está vazio',
+        'cart.total': 'Total:',
+        'payment.mbway': 'MBWay',
+        'payment.paypal': 'PayPal'
       },
       en: {
         'nav.home': 'Home',
@@ -487,7 +749,6 @@
         'hero.button': 'Join Now',
         'tickets.title': 'Get Tickets',
         'tickets.description': 'Experience the magic live. Get exclusive access to special events, meet & greets, and unforgettable moments.',
-        'tickets.button': 'Reserve Your Spot',
         'merch.title': 'Merch',
         'merch.description': 'Grab limited edition merchandise. Exclusive designs, premium quality, and only available for my most dedicated followers.',
         'merch.button': 'Shop Now',
@@ -496,17 +757,189 @@
         'subscribe.title': 'Join My World',
         'subscribe.description': 'Access exclusive content and connect with me on a deeper level',
         'subscribe.button': 'Subscribe Now',
-        'footer.copyright': '&copy; 2024 d\'Amélia. All rights reserved.'
+        'footer.copyright': '&copy; 2024 d\'Amélia. All rights reserved.',
+        'cart.title': 'Shopping Cart',
+        'cart.empty': 'Your cart is empty',
+        'cart.total': 'Total:',
+        'payment.mbway': 'MBWay',
+        'payment.paypal': 'PayPal'
       }
     };
 
+    // Dados dos concertos
+    const concertsPT = [
+      {
+        date: '15 de Março, 2025',
+        location: 'Lisboa - Coliseu dos Recreios',
+        price: '€45.00',
+        description: 'Uma noite mágica com atuações exclusivas, surpresas especiais e momentos inesquecíveis. Entrada VIP inclui encontro após o show.',
+        quantity: 0
+      },
+      {
+        date: '22 de Março, 2025',
+        location: 'Porto - Estrutura',
+        price: '€40.00',
+        description: 'Concerto intimista no Porto. Sinta a energia e magia de uma performance ao vivo exclusiva para você.',
+        quantity: 0
+      },
+      {
+        date: '12 de Abril, 2025',
+        location: 'Braga - Theatro Circo',
+        price: '€38.00',
+        description: 'Show especial em Braga com repertório único e surpresas garantidas. Uma experiência que não vai esquecer!',
+        quantity: 0
+      },
+      {
+        date: '28 de Maio, 2025',
+        location: 'Cascais - Cidadela',
+        price: '€50.00',
+        description: 'Concerto ao ar livre em local privilegiado. A magia da música sob as estrelas com produção de classe mundial.',
+        quantity: 0
+      }
+    ];
+
+    const concertsEN = [
+      {
+        date: 'March 15, 2025',
+        location: 'Lisbon - Coliseu dos Recreios',
+        price: '€45.00',
+        description: 'A magical night with exclusive performances, special surprises and unforgettable moments. VIP entry includes meet & greet after the show.',
+        quantity: 0
+      },
+      {
+        date: 'March 22, 2025',
+        location: 'Porto - Estrutura',
+        price: '€40.00',
+        description: 'Intimate concert in Porto. Feel the energy and magic of an exclusive live performance just for you.',
+        quantity: 0
+      },
+      {
+        date: 'April 12, 2025',
+        location: 'Braga - Theatro Circo',
+        price: '€38.00',
+        description: 'Special show in Braga with unique repertoire and guaranteed surprises. An experience you won\'t forget!',
+        quantity: 0
+      },
+      {
+        date: 'May 28, 2025',
+        location: 'Cascais - Cidadela',
+        price: '€50.00',
+        description: 'Open-air concert in a privileged location. The magic of music under the stars with world-class production.',
+        quantity: 0
+      }
+    ];
+
+    let concerts = concertsPT;
     let currentLanguage = localStorage.getItem('language') || 'pt';
+    let cart = [];
+
+    function renderConcerts() {
+      const container = document.getElementById('concerts');
+      container.innerHTML = '';
+      
+      concerts.forEach((concert, index) => {
+        const concertDiv = document.createElement('div');
+        concertDiv.className = 'concert-item';
+        concertDiv.innerHTML = `
+          <div class="concert-header" onclick="toggleConcert(${index})">
+            <div class="concert-info">
+              <div class="concert-date">${concert.date}</div>
+              <div class="concert-location">📍 ${concert.location}</div>
+              <div class="concert-price">${concert.price}</div>
+            </div>
+            <div class="concert-toggle" id="toggle-${index}">▼</div>
+          </div>
+          <div class="concert-details" id="details-${index}">
+            <div class="concert-description">${concert.description}</div>
+            <div class="concert-actions">
+              <button class="add-to-cart-btn" onclick="addToCart(${index})">${currentLanguage === 'pt' ? 'Adicionar ao Carrinho' : 'Add to Cart'}</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(concertDiv);
+      });
+    }
+
+    function toggleConcert(index) {
+      const details = document.getElementById(`details-${index}`);
+      const toggle = document.getElementById(`toggle-${index}`);
+      
+      details.classList.toggle('open');
+      toggle.classList.toggle('open');
+    }
+
+    function addToCart(index) {
+      cart.push({
+        ...concerts[index],
+        cartId: Date.now() + Math.random()
+      });
+      updateCart();
+    }
+
+    function removeFromCart(cartId) {
+      cart = cart.filter(item => item.cartId !== cartId);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItemsDiv = document.getElementById('cartItems');
+      const cartTotalDiv = document.getElementById('cartTotal');
+      const paymentMethods = document.getElementById('paymentMethods');
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = `<div class="cart-empty" data-key="cart.empty">${translations[currentLanguage]['cart.empty']}</div>`;
+        cartTotalDiv.style.display = 'none';
+        paymentMethods.style.display = 'none';
+      } else {
+        cartItemsDiv.innerHTML = cart.map((item, index) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight: 600;">${item.date}</div>
+              <div style="font-size: 0.9rem; color: #aaa;">${item.location}</div>
+              <div style="color: #ff69b4; font-weight: 600;">${item.price}</div>
+            </div>
+            <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
+          </div>
+        `).join('');
+
+        const total = cart.reduce((sum, item) => {
+          const price = parseFloat(item.price.replace('€', ''));
+          return sum + price;
+        }, 0);
+
+        document.getElementById('totalPrice').textContent = '€' + total.toFixed(2);
+        cartTotalDiv.style.display = 'block';
+        paymentMethods.style.display = 'grid';
+      }
+    }
+
+    function processPayment(method) {
+      if (cart.length === 0) return;
+      
+      const total = cart.reduce((sum, item) => {
+        const price = parseFloat(item.price.replace('€', ''));
+        return sum + price;
+      }, 0);
+
+      if (method === 'mbway') {
+        alert(`${currentLanguage === 'pt' ? 'Redirecionando para MBWay' : 'Redirecting to MBWay'}\n\n${currentLanguage === 'pt' ? 'Total a pagar' : 'Total to pay'}: €${total.toFixed(2)}`);
+        // Aqui você pode adicionar a integração real com MBWay
+      } else if (method === 'paypal') {
+        alert(`${currentLanguage === 'pt' ? 'Redirecionando para PayPal' : 'Redirecting to PayPal'}\n\n${currentLanguage === 'pt' ? 'Total a pagar' : 'Total to pay'}: €${total.toFixed(2)}`);
+        // Aqui você pode adicionar a integração real com PayPal
+      }
+    }
 
     function setLanguage(lang) {
       currentLanguage = lang;
       localStorage.setItem('language', lang);
       
-      // Update all elements with data-key
+      // Atualizar dados dos concertos
+      concerts = lang === 'pt' ? concertsPT : concertsEN;
+      renderConcerts();
+      updateCart();
+      
+      // Atualizar todos os elementos com data-key
       document.querySelectorAll('[data-key]').forEach(element => {
         const key = element.getAttribute('data-key');
         const translation = translations[lang][key];
@@ -515,27 +948,26 @@
         }
       });
 
-      // Update active language button
+      // Atualizar botões de idioma
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('active');
       });
       document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
 
-      // Update HTML lang attribute
+      // Atualizar atributo HTML lang
       document.documentElement.lang = lang;
     }
 
-    // Initialize language
-    setLanguage(currentLanguage);
-
-    // Language toggle buttons
+    // Inicializar
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setLanguage(btn.getAttribute('data-lang'));
       });
     });
 
-    // Scroll effect on header
+    renderConcerts();
+
+    // Scroll effect no header
     window.addEventListener('scroll', () => {
       const header = document.querySelector('header');
       if (window.scrollY > 50) {
