@@ -116,6 +116,40 @@
       background: linear-gradient(135deg, #ff69b4, #ff1493);
     }
 
+    .language-toggle {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-left: 1rem;
+      padding-left: 1rem;
+      border-left: 1px solid rgba(255, 20, 147, 0.2);
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 20, 147, 0.3);
+      padding: 6px 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #ff1493, #ff69b4);
+      border-color: #ff1493;
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+    }
+
+    .lang-btn:hover:not(.active) {
+      border-color: #ff1493;
+      color: #ff69b4;
+    }
+
     section {
       padding: 120px 10%;
     }
@@ -327,6 +361,7 @@
       header { padding: 1rem 5%; }
       .header-content { flex-direction: column; gap: 1rem; }
       nav { flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+      .language-toggle { margin-left: 0; padding-left: 0; border-left: none; margin-top: 0.5rem; }
       .hero h1 { font-size: 4rem; }
       .hero p { font-size: 1.3rem; }
       .tagline { font-size: 1rem; }
@@ -355,11 +390,15 @@
         </a>
       </div>
       <nav>
-        <a href="#home">Home</a>
-        <a href="#tickets">Get Tickets</a>
-        <a href="#merch">Merch</a>
-        <a href="#about">About</a>
-        <a href="#subscribe" class="subscribe-header-btn">Subscribe</a>
+        <a href="#home" data-key="nav.home">Home</a>
+        <a href="#tickets" data-key="nav.tickets">Get Tickets</a>
+        <a href="#merch" data-key="nav.merch">Merch</a>
+        <a href="#about" data-key="nav.about">About</a>
+        <a href="#subscribe" class="subscribe-header-btn" data-key="nav.subscribe">Subscribe</a>
+        <div class="language-toggle">
+          <button class="lang-btn active" data-lang="pt">PT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -368,52 +407,135 @@
     <div class="hero-content">
       <h1>d'Amélia</h1>
       <div class="accent-line"></div>
-      <p>Exclusive Content</p>
-      <p class="tagline">Welcome to My Universe</p>
-      <a href="#subscribe" class="cta-button">Join Now</a>
+      <p data-key="hero.subtitle">Exclusive Content</p>
+      <p class="tagline" data-key="hero.tagline">Welcome to My Universe</p>
+      <a href="#subscribe" class="cta-button" data-key="hero.button">Join Now</a>
     </div>
   </section>
 
   <section id="tickets">
-    <h2>Get Tickets</h2>
+    <h2 data-key="tickets.title">Get Tickets</h2>
     <div class="accent-line"></div>
-    <p>
+    <p data-key="tickets.description">
       Experience the magic live. Get exclusive access to special events, meet & greets, and unforgettable moments.
     </p>
-    <a href="#" class="cta-button">Reserve Your Spot</a>
+    <a href="#" class="cta-button" data-key="tickets.button">Reserve Your Spot</a>
   </section>
 
   <section id="merch">
-    <h2>Merch</h2>
+    <h2 data-key="merch.title">Merch</h2>
     <div class="accent-line"></div>
-    <p>
+    <p data-key="merch.description">
       Grab limited edition merchandise. Exclusive designs, premium quality, and only available for my most dedicated followers.
     </p>
-    <a href="#" class="cta-button">Shop Now</a>
+    <a href="#" class="cta-button" data-key="merch.button">Shop Now</a>
   </section>
 
   <section id="about">
-    <h2>About Me</h2>
+    <h2 data-key="about.title">About Me</h2>
     <div class="accent-line"></div>
-    <p>
+    <p data-key="about.description">
       Welcome to my exclusive space. Here you'll find special content, intimate moments, and stories that I share only with my most dedicated followers. This is more than just a platform—it's a connection between us.
     </p>
   </section>
 
   <section id="subscribe">
-    <h2>Join My World</h2>
+    <h2 data-key="subscribe.title">Join My World</h2>
     <div class="accent-line"></div>
-    <p>
+    <p data-key="subscribe.description">
       Access exclusive content and connect with me on a deeper level
     </p>
-    <a href="#" class="cta-button">Subscribe Now</a>
+    <a href="#" class="cta-button" data-key="subscribe.button">Subscribe Now</a>
   </section>
 
   <footer>
-    <p>&copy; 2024 d'Amélia. All rights reserved.</p>
+    <p data-key="footer.copyright">&copy; 2024 d'Amélia. All rights reserved.</p>
   </footer>
 
   <script>
+    const translations = {
+      pt: {
+        'nav.home': 'Home',
+        'nav.tickets': 'Ingressos',
+        'nav.merch': 'Merch',
+        'nav.about': 'Sobre',
+        'nav.subscribe': 'Inscrever',
+        'hero.subtitle': 'Conteúdo Exclusivo',
+        'hero.tagline': 'Bem-vindo ao meu universo',
+        'hero.button': 'Entrar Agora',
+        'tickets.title': 'Ingressos',
+        'tickets.description': 'Experiencie a magia ao vivo. Tenha acesso exclusivo a eventos especiais, encontros e momentos inesquecíveis.',
+        'tickets.button': 'Reserve Seu Lugar',
+        'merch.title': 'Merch',
+        'merch.description': 'Pegue mercadoria de edição limitada. Designs exclusivos, qualidade premium, e disponível apenas para meus seguidores mais dedicados.',
+        'merch.button': 'Comprar Agora',
+        'about.title': 'Sobre Mim',
+        'about.description': 'Bem-vindo ao meu espaço exclusivo. Aqui você encontra conteúdo especial, momentos íntimos e histórias que compartilho apenas com meus seguidores mais dedicados. Isto é mais que uma plataforma—é uma conexão entre nós.',
+        'subscribe.title': 'Entre no Meu Mundo',
+        'subscribe.description': 'Acesse conteúdo exclusivo e conecte-se comigo em um nível mais profundo',
+        'subscribe.button': 'Inscrever-se Agora',
+        'footer.copyright': '&copy; 2024 d\'Amélia. Todos os direitos reservados.'
+      },
+      en: {
+        'nav.home': 'Home',
+        'nav.tickets': 'Get Tickets',
+        'nav.merch': 'Merch',
+        'nav.about': 'About',
+        'nav.subscribe': 'Subscribe',
+        'hero.subtitle': 'Exclusive Content',
+        'hero.tagline': 'Welcome to My Universe',
+        'hero.button': 'Join Now',
+        'tickets.title': 'Get Tickets',
+        'tickets.description': 'Experience the magic live. Get exclusive access to special events, meet & greets, and unforgettable moments.',
+        'tickets.button': 'Reserve Your Spot',
+        'merch.title': 'Merch',
+        'merch.description': 'Grab limited edition merchandise. Exclusive designs, premium quality, and only available for my most dedicated followers.',
+        'merch.button': 'Shop Now',
+        'about.title': 'About Me',
+        'about.description': 'Welcome to my exclusive space. Here you\'ll find special content, intimate moments, and stories that I share only with my most dedicated followers. This is more than just a platform—it\'s a connection between us.',
+        'subscribe.title': 'Join My World',
+        'subscribe.description': 'Access exclusive content and connect with me on a deeper level',
+        'subscribe.button': 'Subscribe Now',
+        'footer.copyright': '&copy; 2024 d\'Amélia. All rights reserved.'
+      }
+    };
+
+    let currentLanguage = localStorage.getItem('language') || 'pt';
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('language', lang);
+      
+      // Update all elements with data-key
+      document.querySelectorAll('[data-key]').forEach(element => {
+        const key = element.getAttribute('data-key');
+        const translation = translations[lang][key];
+        if (translation) {
+          element.innerHTML = translation;
+        }
+      });
+
+      // Update active language button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+
+      // Update HTML lang attribute
+      document.documentElement.lang = lang;
+    }
+
+    // Initialize language
+    setLanguage(currentLanguage);
+
+    // Language toggle buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // Scroll effect on header
     window.addEventListener('scroll', () => {
       const header = document.querySelector('header');
       if (window.scrollY > 50) {
