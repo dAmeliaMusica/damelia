@@ -4,395 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>d'Amélia | Rock Alternativo Português</title>
+<title>d'Amélia</title>
 
-<link relonts.googleapis.com
-<link relonts.gstatic.com
-
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap"oot{
- --bg:#000;
- --text:#fff;
- --card:#111;
- --border:#333;
-}
+<link rel="preconnect" href="https://fontsttps://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&displaye>
 
 *{
- margin:0;
- padding:0;
- box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
 html{
- scroll-behavior:smooth;
+scroll-behavior:smooth;
 }
 
 body{
- background:var(--bg);
- color:var(--text);
- font-family:'Oswald', sans-serif;
- overflow-x:hidden;
-}
-
-a{
- color:white;
- text-decoration:none;
-}
-
-.hero{
- height:100vh;
-
- background:
- linear-gradient(
- rgba(0,0,0,.65),
- rgba(0,0,0,.85)
- ),
- url('FOTO_DA_BANDA.jpg');
-
- background-size:cover;
- background-position:center;
-
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
-}
-
-.hero-content{
- padding:20px;
- max-width:900px;
-}
-
-.hero h1{
- font-size:clamp(4rem,10vw,9rem);
- letter-spacing:12px;
- text-transform:uppercase;
- margin-bottom:15px;
-}
-
-.hero p{
- font-size:1.3rem;
- color:#d0d0d0;
- margin-bottom:35px;
-}
-
-.buttons{
- display:flex;
- justify-content:center;
- gap:15px;
- flex-wrap:wrap;
-}
-
-.btn{
- border:1px solid white;
- padding:14px 30px;
- transition:.3s;
-}
-
-.btn:hover{
- background:white;
- color:black;
+background:#050505;
+color:#f5f5f5;
+font-family:Inter,sans-serif;
+overflow-x:hidden;
 }
 
 section{
- padding:90px 8%;
+padding:120px 10%;
 }
 
-.section-title{
- font-size:3rem;
- margin-bottom:35px;
- text-transform:uppercase;
- letter-spacing:4px;
- text-align:center;
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+text-align:center;
+overflow:hidden;
 }
 
-.music iframe{
- width:100%;
- height:352px;
- border:none;
- border-radius:12px;
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=80');
+background-size:cover;
+background-position:center;
+filter:grayscale(100%);
+transform:scale(1.05);
 }
 
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
- gap:25px;
+.hero-content{
+position:relative;
+z-index:2;
+max-width:900px;
+animation:fadeIn 2s ease;
 }
 
-.card{
- background:var(--card);
- border:1px solid var(--border);
- padding:25px;
- transition:.3s;
-}
-
-.card:hover{
- transform:translateY(-4px);
- border-color:#666;
-}
-
-.card h3{
- margin-bottom:15px;
-}
-
-.card p{
- color:#bbb;
- margin-bottom:10px;
-}
-
-.buy{
- display:inline-block;
- margin-top:15px;
- border:1px solid white;
- padding:10px 18px;
-}
-
-.buy:hover{
- background:white;
- color:black;
-}
-
-.merch-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:25px;
-}
-
-.product{
- border:1px solid var(--border);
- overflow:hidden;
- background:#101010;
-}
-
-.product img{
- width:100%;
- height:280px;
- object-fit:cover;
-}
-
-.product-content{
- padding:20px;
-}
-
-.price{
- font-size:1.4rem;
- margin-top:10px;
-}
-
-.newsletter{
- text-align:center;
- background:#090909;
-}
-
-.newsletter p{
- max-width:700px;
- margin:0 auto 25px;
- color:#bbb;
-}
-
-.newsletter form{
- display:flex;
- justify-content:center;
- gap:10px;
- flex-wrap:wrap;
-}
-
-.newsletter input{
- padding:15px;
- min-width:300px;
- border:none;
-}
-
-.newsletter button{
- padding:15px 25px;
- border:none;
- background:white;
- cursor:pointer;
- font-family:'Oswald',sans-serif;
- font-weight:bold;
-}
-
-.socials{
- display:flex;
- justify-content:center;
- gap:20px;
- flex-wrap:wrap;
- margin-top:40px;
-}
-
-.socials a{
- border:1px solid white;
- padding:12px 20px;
-}
-
-footer{
- padding:50px 20px;
- text-align:center;
- border-top:1px solid #222;
- color:#777;
-}
-
-@media(max-width:768px){
-
-.hero h1{
- letter-spacing:4px;
-}
-
-.section-title{
- font-size:2rem;
-}
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<header class="hero">
-
-<div class="hero-content">
-
-<h1>d'Amélia</h1>
-
-<p>
-Rock alternativo em português.
-Canções sobre memória, identidade, revolta e esperança.
-</p>
-
-<div class="buttons">
-
-<ausicOuvir</a>
-
-<a href="#concerts" class="href="#merch" class="btn">Merch</e</a>
-
-</div>
-
-</div>
-
-</header>
-
-<section id="music" class="music">
-
-<h2 class="section-title">Música</h2>
-
-<iframe
-src="LINK_SPOTIFY">
-</iframe>
-
-</section>
-
-<section id="concerts">
-
-<h2 class=>Próximos Concertos</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>Guimarães</h3>
-
-<p>Black Box</p>
-
-<p>16 Janeiro</p>
-
-<a class="buy" href="#">
-Comprar Bilhete
-s="card">
-
-<h3>Esmoriz</h3>
-
-<p>Uncle Joe's</p>
-
-<p>Data a anunciar</p>
-
-<a class=" Lugar
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="merch">
-
-<h2 class="section-title">Merchandising</h2>
-
-<div class="merch-grid">
-
-<div class="product">
-
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
-
-product-content">
-
-<h3>T-Shirt d'Amélia</h3>
-
-<div class="price">15€</div>
-
-<a classr
-</a>
-
-</div>
-
-</div>
-
-<div class="product">
-
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27lass="product-content">
-
-<h3>Tote Bag</h3>
-
-<div class="price">8€</div>
-
-<a class="buy" href="#">
-Comprar
-/div>
-
-</section>
-
-<section id="community" class="newsletter">
-
-<h2 class="section-title">Comunidade d'Amélia</h2>
-
-<p>
-
-Recebe demos inéditas, datas de concertos, lançamentos, descontos em merch e acesso antecipado a novidades.
-
-</p>
-
-<form>
-
-<input
-type="email"
-placeholder="O teu email">
-
-<button>
-Juntar-me
-</button>
-
-</form>
-
-<div class="socials">
-
-<a href="LINK_INSTAGRAM">InstagramYOUTUBEYouTube</a>
-
-<a href="LINK_SPify</a>
-
-<a hrefNDCAMPBandcamp</a>
-
-</div>
-
-</section>
-
-<footer>
-
-<p>
-© 2026 d'Amélia
-</p>
-
-</footer>
-
-</body>
-</html>
+.hero h
